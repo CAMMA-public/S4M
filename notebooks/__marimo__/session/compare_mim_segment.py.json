@@ -1,0 +1,94 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "0930b4deae017bc61cf70e553eb90067",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "bbc1cddacaa600f97e6d523b40dc18c1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"mim-test-vs-scriptssegmentpy-on-busbra-fold-1\"><code>mim test</code> vs <code>scripts/segment.py</code> on BUSBRA fold 1</h1>\n<span class=\"paragraph\">Compares the run-level metrics that mmengine writes to <code>&lt;work-dir&gt;/&lt;timestamp&gt;/&lt;timestamp&gt;.json</code>\nfor both commands of <code>run.sh</code> (4 and 8 points). These files hold one aggregate value per\nmetric: no per-case values, so no distributions, confidence intervals or HD95 can be\nderived from them.</span></span>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_1003097/__marimo__cell_MJUe_.py\"</span>, line <span class=\"m\">10</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">src.metrics</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">dice_iou</span><span class=\"p\">,</span> <span class=\"n\">hd95</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'src'</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "vblA",
+      "code_hash": "2d5abb3d419051a07a43ed6df1c06a98",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "c7433cf3d0db25cf5f7ba8f644554c2d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "61d382452acad70014fb1282e33b2ee7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"metrics-segmentpy-minus-mim\">Metrics, <code>segment.py</code> minus <code>mim</code></h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "54a6aac1c1b8260099f0d092f74f92ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='3276c9e7-d9c4-cd13-4589-130305a92e6d'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/benign_precision&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.744,&#92;&quot;4 pts,segment.py&#92;&quot;:0.748,&#92;&quot;4 pts,diff&#92;&quot;:0.004,&#92;&quot;8 pts,mim&#92;&quot;:0.831,&#92;&quot;8 pts,segment.py&#92;&quot;:0.824,&#92;&quot;8 pts,diff&#92;&quot;:-0.007},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/malignant_precision&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.607,&#92;&quot;4 pts,segment.py&#92;&quot;:0.642,&#92;&quot;4 pts,diff&#92;&quot;:0.035,&#92;&quot;8 pts,mim&#92;&quot;:0.746,&#92;&quot;8 pts,segment.py&#92;&quot;:0.754,&#92;&quot;8 pts,diff&#92;&quot;:0.008},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.602,&#92;&quot;4 pts,segment.py&#92;&quot;:0.646,&#92;&quot;4 pts,diff&#92;&quot;:0.044,&#92;&quot;8 pts,mim&#92;&quot;:0.729,&#92;&quot;8 pts,segment.py&#92;&quot;:0.747,&#92;&quot;8 pts,diff&#92;&quot;:0.018},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP_50&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.961,&#92;&quot;4 pts,segment.py&#92;&quot;:0.968,&#92;&quot;4 pts,diff&#92;&quot;:0.007,&#92;&quot;8 pts,mim&#92;&quot;:0.995,&#92;&quot;8 pts,segment.py&#92;&quot;:0.99,&#92;&quot;8 pts,diff&#92;&quot;:-0.005},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP_75&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.664,&#92;&quot;4 pts,segment.py&#92;&quot;:0.732,&#92;&quot;4 pts,diff&#92;&quot;:0.068,&#92;&quot;8 pts,mim&#92;&quot;:0.835,&#92;&quot;8 pts,segment.py&#92;&quot;:0.878,&#92;&quot;8 pts,diff&#92;&quot;:0.043},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP_s&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.325,&#92;&quot;4 pts,segment.py&#92;&quot;:0.263,&#92;&quot;4 pts,diff&#92;&quot;:-0.062,&#92;&quot;8 pts,mim&#92;&quot;:0.744,&#92;&quot;8 pts,segment.py&#92;&quot;:0.5,&#92;&quot;8 pts,diff&#92;&quot;:-0.244},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP_m&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.556,&#92;&quot;4 pts,segment.py&#92;&quot;:0.613,&#92;&quot;4 pts,diff&#92;&quot;:0.057,&#92;&quot;8 pts,mim&#92;&quot;:0.692,&#92;&quot;8 pts,segment.py&#92;&quot;:0.725,&#92;&quot;8 pts,diff&#92;&quot;:0.033},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/bbox_mAP_l&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.658,&#92;&quot;4 pts,segment.py&#92;&quot;:0.7,&#92;&quot;4 pts,diff&#92;&quot;:0.042,&#92;&quot;8 pts,mim&#92;&quot;:0.765,&#92;&quot;8 pts,segment.py&#92;&quot;:0.778,&#92;&quot;8 pts,diff&#92;&quot;:0.013},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/segm_mAP&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.675,&#92;&quot;4 pts,segment.py&#92;&quot;:0.695,&#92;&quot;4 pts,diff&#92;&quot;:0.02,&#92;&quot;8 pts,mim&#92;&quot;:0.789,&#92;&quot;8 pts,segment.py&#92;&quot;:0.789,&#92;&quot;8 pts,diff&#92;&quot;:0.0},{&#92;&quot;Index0&#92;&quot;:&#92;&quot;coco/segm_mAP_50&#92;&quot;,&#92;&quot;4 pts,mim&#92;&quot;:0.995,&#92;&quot;4 pts,segment.py&#92;&quot;:0.995,&#92;&quot;4 pts,diff&#92;&quot;:0.0,&#92;&quot;8 pts,mim&#92;&quot;:0.995,&#92;&quot;8 pts,segment.py&#92;&quot;:0.995,&#92;&quot;8 pts,diff&#92;&quot;:0.0}]&quot;' data-total-rows='25' data-total-columns='6' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;4 pts,mim&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;4 pts,segment.py&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;4 pts,diff&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;8 pts,mim&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;8 pts,segment.py&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;8 pts,diff&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Index0&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
