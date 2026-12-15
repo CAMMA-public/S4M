@@ -24,7 +24,8 @@ work_dir/
 show_dir/
 
 # Data
-data/
+datasets/
+outputs/
 
 # Checkpoints / weights
 *.pth

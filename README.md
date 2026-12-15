@@ -27,7 +27,7 @@ S4M is designed for medical image segmentation, with examples on ultrasound and 
 <details>
 <summary>Click to expand Install</summary>
 
-This guide you to install S4M in a conda env
+This guide installs S4M in a [uv](https://docs.astral.sh/uv/) environment (Python 3.12, torch 2.9.1 + CUDA 13.0, tested with gcc-13).
 
 Clone the repo
 ```bash
@@ -35,35 +35,31 @@ git clone https://github.com/CAMMA-public/S4M
 cd S4M
 ```
 
-Create a conda environment and activate it. (Tested with cuda-11.8 & gcc-12)
+Create the environment and install the dependencies pinned in `pyproject.toml` (includes the `ruff` dev tool).
 ```bash
-conda create --name S4M python=3.10.16 -y
-conda activate S4M
+uv sync
+source .venv/bin/activate
 ```
 
-Install the OpenMMLab suite and other dependencies. Building mmcv may take a few minutes.
-
+`mmcv` has no prebuilt wheel for this torch version, so it is compiled from source. Install `ninja` first: without it PyTorch compiles the CUDA ops one file at a time, which is much slower. The build needs the CUDA toolkit (`nvcc`); adjust `CUDA_HOME`, `TORCH_CUDA_ARCH_LIST` (your GPU's compute capability, e.g. `8.6`; compiling only for your GPU saves a lot of time) and `MAX_JOBS` (parallel compile jobs, each can use a few GB of RAM) to your machine.
 ```bash
-pip install setuptools==65.0.0
-pip install --no-cache-dir --force-reinstall "numpy==2.1.2"
+uv pip install ninja
 
-pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu118
-pip install -U openmim
-mim install mmengine
-mim install "mmcv==2.1.0" --no-build-isolation
-mim install mmdet
-mim install mmpretrain
-pip install tensorboard
+export CUDA_HOME=/usr/local/cuda
+export PATH=$CUDA_HOME/bin:$PATH
+export TORCH_CUDA_ARCH_LIST=8.6
+export MAX_JOBS=16
 
-pip install scikit-learn scikit-image
+MMCV_WITH_OPS=1 FORCE_CUDA=1 uv pip install "mmcv==2.1.0" --no-build-isolation --no-cache
 ```
+
+> Python 3.13+ is not supported: `mmcv==2.1.0` fails to build there.
+> Since `mmcv` is installed outside `pyproject.toml`, re-sync with `uv sync --inexact` so it is not removed.
 
 Download the pretrained checkpoints, endoscapes (endoscopic surgery) and mmotu (ultrasound)
 
 UltraS4M is pretrained on the US-43d dataset from ![UltraSam](https://github.com/CAMMA-public/UltraSam).
 ```bash
-wget -O ./endoscapes_majmin.pth "https://s3.unistra.fr/camma_public/github/S4M/endoscapes_majmin.pth"
-wget -O ./mmotu_majmin.pth "https://s3.unistra.fr/camma_public/github/S4M/mmotu_majmin.pth"
 wget -O ./UltraS4M_majmin.pth "https://s3.unistra.fr/camma_public/github/S4M/UltraS4M_majmin.pth"
 ```
 </details>

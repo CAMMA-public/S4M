@@ -1,0 +1,52 @@
+[project]
+name = "s4m"
+version = "0.1.0"
+description = "S4M: 4-points to Segment Anything"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.1.2",
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "torchaudio==2.9.1",
+    "openmim",
+    "mmengine",
+    "mmdet",
+    "mmpretrain",
+    "tensorboard",
+    "scikit-learn",
+    "scikit-image",
+    # mmcv is not listed: it must be compiled against torch, see README
+    # (needs `setuptools<81` for pkg_resources).
+    "setuptools>=70,<81",
+    "marimo>=0.25.0",
+    "ninja>=1.13.2",
+    "ruff>=0.16.9",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[build-system]
+requires = ["setuptools>=70,<81"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["S4M*", "src*", "scripts*"]
+namespaces = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+torchaudio = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+src = ["src", "scripts"]
+
+[tool.marimo.runtime]
+# re-import changed modules (src/) in open notebook sessions and rerun the cells that use them
+auto_reload = "autorun"
