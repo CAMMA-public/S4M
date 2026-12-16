@@ -205,5 +205,94 @@ def _(mo, plot_points_vs_performance, results, save_figure):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    # SAHZU (B-mode): performance vs number of prompt points
+
+    Same as above on SAHZU, with the ellipse points shown with both kinds of corrective points
+    (furthest-point-sampled and S4M's click simulator, random, one run). The ground truth is the
+    rasterized delineation.
+    """)
+    return
+
+
+@app.cell
+def _(Path, ROOT_DIR, dice_iou, hd95, mask_utils, np, pd, pickle):
+    import json
+    import re
+
+    from src.polygons import polygon_from_delin, rasterize_polygon
+
+    SAHZU_OUTPUTS = ROOT_DIR / "work_dir/sahzu"
+    SAHZU_DATASET = ROOT_DIR / "datasets/sahzu_dataset"
+    SAHZU_RUNS = {
+        "PCA Prompts": lambda n: f"majmin/UltraS4M_{n}pts",
+        "Ellipse Prompts, random refinement": lambda n: (
+            "ellipse_axis_crossing/UltraS4M_4pts"
+            if n == 4
+            else f"ellipse_axis_crossing/UltraS4M_s4m_corr_{n}pts"
+        ),
+        "Ellipse Prompts, furthest refinement": lambda n: (
+            "ellipse_axis_crossing/UltraS4M_4pts"
+            if n == 4
+            else f"ellipse_axis_crossing/UltraS4M_furthest_corr_{n}pts"
+        ),
+        "Extreme Prompts": lambda n: f"extreme/UltraS4M_{n}pts",
+    }
+
+
+    def evaluate_sahzu(pkl):
+        "DataFrame (iou, dice, hd95_rel, hd95_mm) indexed by case id for one predictions.pkl."
+        with open(pkl, "rb") as _f:
+            _preds = pickle.load(_f)
+        _rows = {}
+        for _p in _preds:
+            _case = re.search(r"(AVI|DCM)-\d{3}", Path(_p["img_path"]).name).group(0)
+            with open(SAHZU_DATASET / f"{_case}_lesion_delin.json") as _f:
+                _delin = json.load(_f)
+            _gt = rasterize_polygon(polygon_from_delin(_delin), *_p["ori_shape"])
+            _pred = (
+                mask_utils.decode(_p["masks"][0]).astype(bool)
+                if len(_p["masks"])
+                else _gt & False
+            )
+            _dice, _iou = dice_iou(_gt, _pred)
+            _d_eq = np.sqrt(4 * _gt.sum() / np.pi)
+            _rows[_case] = (
+                _iou,
+                _dice,
+                hd95(_gt, _pred) / _d_eq,
+                hd95(_gt, _pred, spacing=_delin["pixel_size_mm"]),
+            )
+        return pd.DataFrame(
+            _rows, index=["iou", "dice", "hd95_rel", "hd95_mm"]
+        ).T.sort_index()
+
+
+    sahzu_results = {
+        _name: {
+            _n: evaluate_sahzu(SAHZU_OUTPUTS / _run(_n) / "predictions.pkl")
+            for _n in range(4, 9)
+        }
+        for _name, _run in SAHZU_RUNS.items()
+    }
+    return (sahzu_results,)
+
+
+@app.cell
+def _(mo, plot_points_vs_performance, sahzu_results, save_figure):
+    _styles = {
+        "PCA Prompts": ("tab:blue", "o"),
+        "Ellipse Prompts, random refinement": ("tab:green", "s"),
+        "Ellipse Prompts, furthest refinement": ("tab:red", "D"),
+        "Extreme Prompts": ("tab:orange", "*"),
+    }
+    _fig = plot_points_vs_performance(sahzu_results, _styles, ("hd95_mm", "HD95 [mm]"))
+    save_figure(_fig, __file__, "sahzu", dpi=500)
+    mo.mpl.interactive(_fig)
+    return
+
+
 if __name__ == "__main__":
     app.run()
