@@ -57,3 +57,37 @@ for N_POINTS in 5 6 7 8; do
             --work-dir "${WORK_DIR}/ellipse_axis_crossing/UltraS4M_${CORRECTION}_corr_${N_POINTS}pts"
     done
 done
+
+# --- robustness of the 4 ellipse axis-crossing points to the size of the sampling region (SAHZU) ---
+# S4M's random pool sampling (--pool-random) around the ellipse axis crossings, on a larger region:
+# TANGENT is the half-width (px) of the pool along the boundary (--pole-lateral, measured along the
+# contour), NORMAL the side (px) of the square kernel dilating it, i.e. its extent across the boundary
+# (--pole-erosion, 1 = none). Here TANGENT=70, NORMAL=20. Run R draws different random points (--seed R);
+# 4 points, no corrections. Runs already done are skipped.
+SAMPLING_DIR="work_dir/sahzu_robustness/sampling"
+# Reference (ΔDice baseline and distance anchor of notebooks/sahzu_robustness_sampling.py): the fixed crossing
+# points with no widening and no dilation (no --pole-lateral, --pole-erosion 1, no --pool-random), the same point
+# for every (TANGENT, NORMAL) pair. Outside SAMPLING_DIR so the evaluation below does not take it for a sampled run.
+SAMPLING_REFERENCE_DIR="work_dir/sahzu_robustness/sampling_reference"
+uv run --no-sync scripts/segment.py \
+  --dataset sahzu --modality "$IMAGE_TYPE" \
+  --poles ellipse-axis-crossing \
+  --edge outer \
+  --pole-erosion 1 \
+  --checkpoint "$S4M_CHECKPOINT" \
+  --num-refinements 0 \
+  --seed 0 \
+  --work-dir "$SAMPLING_REFERENCE_DIR"
+
+N_SAMPLING_RUNS=100   # runs per pair (= random draws of each prompt point), --runs of the script
+scripts/run_sampling_robustness.sh \
+  --runs "$N_SAMPLING_RUNS" \
+  --tangents "70" --normals "20" \
+  --dataset sahzu --modality "$IMAGE_TYPE" \
+  --sampling-dir "$SAMPLING_DIR"
+
+uv run --no-sync scripts/eval_sahzu_robustness.py \
+  --dataset sahzu \
+  --runs-dir "$SAMPLING_DIR" \
+  --baseline "$SAMPLING_REFERENCE_DIR" \
+  --output "$SAMPLING_DIR/dice.csv"
