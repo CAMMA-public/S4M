@@ -91,3 +91,21 @@ uv run --no-sync scripts/eval_sahzu_robustness.py \
   --runs-dir "$SAMPLING_DIR" \
   --baseline "$SAMPLING_REFERENCE_DIR" \
   --output "$SAMPLING_DIR/dice.csv"
+
+# --- same for SAHZU (B-mode); also writes the labels (BIRADS, Pathology, Histology) from the patient digests ---
+# Cases without a label are dropped (the script prints them). Features are in mm (the case's pixel_size_mm).
+SAHZU_ELLIPSE_RUNS=work_dir/sahzu/ellipse_axis_crossing
+for RUN in "UltraS4M_4pts:ellipse_4pts" "UltraS4M_furthest_corr_8pts:ellipse_furthest_8pts" "UltraS4M_s4m_corr_8pts:ellipse_s4m_8pts"; do
+    uv run --no-sync scripts/create_sahzu_features_dataset.py \
+        --predictions "${SAHZU_ELLIPSE_RUNS}/${RUN%%:*}/predictions.pkl" \
+        --dataset-dir ${DATASETS_ROOT}/sahzu_dataset \
+        --save-to ${DATASETS_ROOT}/sahzu_${RUN##*:}_shape_features.csv \
+        --save-gt-to ${DATASETS_ROOT}/sahzu_gt_shape_features.csv
+done
+
+# Simulated "rule 4" refinement (src/dynamic_refinement.py): each case takes the prefix run (4 to 8 points, furthest
+# corrective points) its accepted points give, decided with the ground-truth Dice as oracle (an upper bound).
+# Adds an 'n_points' column. Writes datasets/sahzu_ellipse_cond_refin_shape_features.csv.
+uv run --no-sync scripts/create_sahzu_rule4_features_dataset.py \
+    --runs-dir "${SAHZU_ELLIPSE_RUNS}" \
+    --dataset-dir ${DATASETS_ROOT}/sahzu_dataset

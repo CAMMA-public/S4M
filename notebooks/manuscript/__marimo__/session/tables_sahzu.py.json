@@ -1,0 +1,165 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "68d52085fb5550af173a6c75a67fe840",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "94e8d912fc1ca235657d2a0d4319edfc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"manuscript-tables-sahzu\">Manuscript tables: SAHZU</h1>\n<span class=\"paragraph\">Performance, shape-feature classification and within-dataset tests for SAHZU (B-mode frames).\nEach table is written to <code>outputs/tables/table_*_sahzu.tex</code> (only the <code>tabular</code>; caption, label\nand note are <code>%</code> comments) and shown below as plain text for review. The tests that compare\nSAHZU with BUSBRA are in <code>tables_dataset_comparison.py</code>, the BUSBRA tables in <code>tables_busbra.py</code>.</span>\n<span class=\"paragraph\">The Holm adjustment of the statistics table is over the comparisons of this table only.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "5fc005ad8d131a7205adbacafc9d1b32",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "0eba9742c815f2451ada4f0e6b7c4255",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "feddbc51254f3db9dabfdecacd54b042",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"performance\">Performance</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "4e688d989f11f314cc272d6b9a55e392",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Segmentation performance of S4M (UltraS4M checkpoint) on SAHZU: Dice and IoU in %, 95th percentile Hausdorff distance (HD95) in mm, mean [95% bootstrap CI over cases]. Points: mean number of prompt points per case.</strong></span></span><marimo-ui-element object-id='Xref-0' random-id='4f4e934c-6fd4-65f8-0b18-2b1ff588c6b8'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;S4M major/minor&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;4.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;89.3 [88.4, 90.1]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;81.1 [79.7, 82.4]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;1.16 [1.06, 1.28]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;S4M extreme&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;4.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;92.2 [91.5, 92.9]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;85.9 [84.8, 86.9]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;0.86 [0.78, 0.94]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;S4M major/minor + 4 refinement points&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;8.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;92.4 [91.8, 93.0]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;86.2 [85.2, 87.1]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;0.85 [0.77, 0.95]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;ellipse&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;4.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;89.4 [88.4, 90.3]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;81.5 [80.0, 82.8]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;1.20 [1.08, 1.32]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;ellipse + 1 refinement point (furthest)&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;5.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;90.6 [89.8, 91.4]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;83.2 [82.0, 84.4]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;1.08 [0.98, 1.19]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;ellipse + 4 refinement points (random)&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;8.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;92.6 [91.9, 93.2]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;86.5 [85.4, 87.6]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;0.85 [0.76, 0.94]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;ellipse + 4 refinement points (furthest)&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;8.0&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;92.7 [92.1, 93.2]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;86.6 [85.7, 87.5]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;0.79 [0.72, 0.87]&#92;&quot;},{&#92;&quot;Prompt points&#92;&quot;:&#92;&quot;ellipse + dynamic refinement (user-simulated)&#92;&quot;,&#92;&quot;Points&#92;&quot;:&#92;&quot;4.3&#92;&quot;,&#92;&quot;Dice (%)&#92;&quot;:&#92;&quot;90.8 [90.1, 91.5]&#92;&quot;,&#92;&quot;IoU (%)&#92;&quot;:&#92;&quot;83.5 [82.4, 84.5]&#92;&quot;,&#92;&quot;HD95 (mm)&#92;&quot;:&#92;&quot;1.09 [0.99, 1.20]&#92;&quot;}]&quot;' data-total-rows='8' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='50' data-field-types='[[&quot;Prompt points&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Points&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Dice (%)&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;IoU (%)&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;HD95 (mm)&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>Rows are B-mode frames. Refinement points are sampled by S4M's click simulator from the error between the prediction and the ground truth (random, one run) or are the furthest points on the ground-truth boundary. Dynamic refinement (user-simulated): a corrective point is added only if the current Dice is below 0.9 and the point increases it by more than 0.015; the first rejected point stops the case; simulated from the segmentations with 4 to 8 points, with the ground-truth Dice as oracle; every metric is that of the segmentation with the accepted points.</em></span></span><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Written to <code>/home/florian/Documents/S4M_release/outputs/tables/table_performance_sahzu.tex</code></span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "b0de20d37473de0f1ea695db76ea59a8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"shape-feature-classification\">Shape-feature classification</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "e8159ffa80a02b8909ccaa56a43e12d5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "a95a7dd5b29b29e075607f9507a9d155",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Benign / malignant classification of SAHZU lesions from lesion shape features: ROC AUC, sensitivity and specificity in %, mean [95% CI] over Monte Carlo cross-validation splits. BI-RADS row (no classifier): ROC AUC from sweeping the threshold over the BI-RADS score; sensitivity and specificity at the BI-RADS category with the highest Youden's index (call malignant when BI-RADS \\geq the category): 4B.</strong></span></span><marimo-ui-element object-id='RGSE-0' random-id='12ea10de-b8f8-c6fb-8a1f-504310c0e075'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Segmentation&#92;&quot;:&#92;&quot;ellipse (4 points)&#92;&quot;,&#92;&quot;ROC AUC (%)&#92;&quot;:&#92;&quot;69.9 [61.5, 78.3]&#92;&quot;,&#92;&quot;Sensitivity (%)&#92;&quot;:&#92;&quot;61.6 [49.2, 74.0]&#92;&quot;,&#92;&quot;Specificity (%)&#92;&quot;:&#92;&quot;68.0 [58.6, 77.4]&#92;&quot;},{&#92;&quot;Segmentation&#92;&quot;:&#92;&quot;ellipse (cond refined)&#92;&quot;,&#92;&quot;ROC AUC (%)&#92;&quot;:&#92;&quot;69.0 [60.5, 77.5]&#92;&quot;,&#92;&quot;Sensitivity (%)&#92;&quot;:&#92;&quot;60.9 [48.3, 73.4]&#92;&quot;,&#92;&quot;Specificity (%)&#92;&quot;:&#92;&quot;68.4 [58.3, 78.6]&#92;&quot;},{&#92;&quot;Segmentation&#92;&quot;:&#92;&quot;ellipse + 4 refinement points (furthest)&#92;&quot;,&#92;&quot;ROC AUC (%)&#92;&quot;:&#92;&quot;70.5 [62.1, 78.9]&#92;&quot;,&#92;&quot;Sensitivity (%)&#92;&quot;:&#92;&quot;61.8 [50.1, 73.4]&#92;&quot;,&#92;&quot;Specificity (%)&#92;&quot;:&#92;&quot;66.6 [56.8, 76.3]&#92;&quot;},{&#92;&quot;Segmentation&#92;&quot;:&#92;&quot;Ground truth&#92;&quot;,&#92;&quot;ROC AUC (%)&#92;&quot;:&#92;&quot;71.1 [62.8, 79.5]&#92;&quot;,&#92;&quot;Sensitivity (%)&#92;&quot;:&#92;&quot;61.0 [49.2, 72.8]&#92;&quot;,&#92;&quot;Specificity (%)&#92;&quot;:&#92;&quot;67.1 [57.1, 77.1]&#92;&quot;},{&#92;&quot;Segmentation&#92;&quot;:&#92;&quot;BI-RADS score (radiologist)&#92;&quot;,&#92;&quot;ROC AUC (%)&#92;&quot;:&#92;&quot;82.9 [77.0, 88.5]&#92;&quot;,&#92;&quot;Sensitivity (%)&#92;&quot;:&#92;&quot;75.0 [65.0, 84.5]&#92;&quot;,&#92;&quot;Specificity (%)&#92;&quot;:&#92;&quot;86.5 [79.0, 93.4]&#92;&quot;}]&quot;' data-total-rows='5' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='50' data-field-types='[[&quot;Segmentation&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;ROC AUC (%)&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Sensitivity (%)&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Specificity (%)&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>logistic classifier on the shape features of the segmentation (height, width, lesion area, ellipse area and convexity defect), 100 random train/test splits (0.1 of the cases as test set, stratified on the class, left/right images of a BUSBRA case together). Malignant is the positive class. CI: Nadeau and Bengio corrected, mean \\pm t_{0.975, J-1}\\,s\\sqrt{1/J + n_{test}/n_{train}}, with s the standard deviation over the J splits. BUSBRA is the held-out fold 1; the phyllodes tumor case of SAHZU is left out. BI-RADS row: BI-RADS category as an ordinal score (4A, 4B, 4C = 4, 4.33, 4.67; a bare 4 = 4.33), value [95% percentile bootstrap CI over patients, 2000 resamples, the Youden threshold chosen again in each resample] on all cases. The Youden threshold is chosen on the same cases it is evaluated on, so its sensitivity and specificity are optimistic.</em></span></span><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Written to <code>/home/florian/Documents/S4M_release/outputs/tables/table_classification_sahzu.tex</code></span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "749a73170f15f6f7a0b0e40c55a53307",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"statistical-tests-within-sahzu\">Statistical tests (within SAHZU)</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "08f2cfd765e27ba18d757d03a337f63f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Statistical comparison of the Dice scores, the HD95 and the ROC AUC of the shape-feature classifier (SAHZU). \\Delta in percentage points of Dice or ROC AUC, first minus second condition, mean [95% bootstrap CI; for the ROC AUC, Nadeau and Bengio corrected CI]. Effect size: Cliff's \\delta for the unpaired comparison, matched-pairs rank-biserial correlation r_{rb} for the paired ones (both in [-1, 1], positive when the first condition is higher).</strong></span></span><marimo-ui-element object-id='emfo-0' random-id='0719d6a3-d0fc-7268-b356-810ce83bbff2'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Ellipse vs S4M points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;0.1 [-0.4, 0.7]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;0.19&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 6542&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.029&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;0.234&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Dynamic refinement vs 4 ellipse points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, one-sided (&#92;u003e)&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;1.4 [1.0, 1.9]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;1.00&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 903&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;&#92;u003c0.001&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;&#92;u003c0.001&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Dynamic refinement vs S4M points + 1 refinement point (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, one-sided (&#92;u003e)&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;0.5 [0.0, 1.0]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;0.18&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 9477&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.020&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;0.182&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Ellipse + 4 refinement points: S4M (random) vs furthest (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;-0.1 [-0.5, 0.3]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;0.13&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 7022&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.137&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;0.957&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Malignant vs benign, Dice, 4 ellipse points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Mann&#92;&#92;u2013Whitney U, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;81/89&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;0.1 [-1.8, 2.1]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;-0.04&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;U = 3471&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.678&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;Malignant vs benign, convexity defect of the ground truth (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Mann&#92;&#92;u2013Whitney U, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;81/89&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;1.3 [-1.1, 3.6]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;0.10&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;U = 3952&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.279&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;ROC AUC, ground truth vs S4M segmentation (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Corrected resampled t, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;100 splits&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;2.1 [-1.7, 5.9]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;&#92;&#92;u2013&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;t = 1.11&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.268&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;ROC AUC, ground truth vs S4M segmentation, 4 ellipse points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Corrected resampled t, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;100 splits&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;1.2 [-2.5, 4.9]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;&#92;&#92;u2013&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;t = 0.64&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.524&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;HD95, furthest vs random (S4M) refinement points, ellipse + 4 points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, one-sided (&#92;u003c)&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;-0.05 mm [-0.13, 0.01]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;0.07&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 8357&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.800&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;},{&#92;&quot;Comparison&#92;&quot;:&#92;&quot;HD95, S4M (random) vs furthest refinement points, ellipse + 4 points (SAHZU)&#92;&quot;,&#92;&quot;Test&#92;&quot;:&#92;&quot;Wilcoxon signed-rank, two-sided&#92;&quot;,&#92;&quot;n&#92;&quot;:&#92;&quot;179&#92;&quot;,&#92;&quot;&#92;&#92;u0394 (pp; mm or px for HD95)&#92;&quot;:&#92;&quot;0.05 mm [-0.01, 0.13]&#92;&quot;,&#92;&quot;Effect size&#92;&quot;:&#92;&quot;-0.07&#92;&quot;,&#92;&quot;Statistic&#92;&quot;:&#92;&quot;W = 7219&#92;&quot;,&#92;&quot;p&#92;&quot;:&#92;&quot;0.401&#92;&quot;,&#92;&quot;p (Holm)&#92;&quot;:&#92;&quot;1.000&#92;&quot;}]&quot;' data-total-rows='10' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='50' data-field-types='[[&quot;Comparison&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Test&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;n&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;\u0394 (pp; mm or px for HD95)&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Effect size&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Statistic&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;p&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;p (Holm)&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>Wilcoxon tests are paired by case and drop cases with identical values in both conditions. Effect size: |\\delta| or |r_{rb}| of about 0.1, 0.3, 0.5 is conventionally small, medium, large (Cliff's \\delta: 0.147, 0.33, 0.474). Holm adjustment over the 10 comparisons of this table. ROC AUC rows: paired by Monte Carlo split, no effect size. The dynamic refinement is simulated with the ground truth deciding which points to keep, so its two comparisons are upper bounds.</em></span></span><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Written to <code>/home/florian/Documents/S4M_release/outputs/tables/table_stats_sahzu.tex</code></span></span></div>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

@@ -100,7 +100,7 @@ uv run --no-sync scripts/eval_robustness.py \
 # --- shape-feature datasets of the ellipse axis-crossing segmentations (BUSBRA fold 1), for the classification notebook ---
 # 4 points, and 8 points with furthest or S4M-sampled corrective points. Each call also writes the features of the
 # ground-truth masks (--save-gt-to, the same file every time). Read by notebooks/shape_features_classification.py.
-ELLIPSE_RUNS="${WORK_DIR}/ellipse_axis_crossing"
+ELLIPSE_RUNS=work_dir/busbra_fold1/ellipse_axis_crossing
 for RUN in "UltraS4M_4pts:axiscross4" "UltraS4M_furthest_corr_8pts:axiscross_furthest8" "UltraS4M_s4m_corr_8pts:axiscross_s4m8"; do
     uv run --no-sync scripts/create_busbra_features_dataset.py \
         --predictions "${ELLIPSE_RUNS}/${RUN%%:*}/predictions.pkl" \
